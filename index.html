@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bebi's Schedule ♡</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f8;
+            background-image: radial-gradient(#ffc0d5 1px, transparent 1px);
+            background-size: 25px 25px;
+            color: #914568;
+            padding: 25px 12px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 10px 40px;
+        }
+
+        .decoration {
+            font-size: 25px;
+            color: #d84e86;
+            letter-spacing: 8px;
+            margin: 8px 0;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #e34f8b;
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            font-weight: 300;
+            color: #c76b91;
+        }
+
+        .schedule-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .day-card {
+            background: #ffe3ec;
+            border: 2px solid #ffb1cd;
+            border-radius: 28px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(224, 105, 151, 0.10);
+            transition: transform 0.25s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-title {
+            background: #ffb6d0;
+            border-radius: 40px;
+            padding: 10px;
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .course-label {
+            background: #eb8db2;
+            color: white;
+            border-radius: 40px;
+            padding: 10px;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 19px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #fff8fa;
+            font-size: 14px;
+            margin-bottom: 19px;
+        }
+
+        th {
+            background: #f7b5cd;
+            color: #82415f;
+            padding: 12px 5px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px 5px;
+            border-top: 1px solid #ffc5d8;
+            border-right: 1px solid #ffc5d8;
+            color: #934568;
+        }
+
+        td:last-child {
+            border-right: none;
+        }
+
+        .room {
+            background: #ffb6d0;
+            border-radius: 40px;
+            padding: 10px;
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .love-note {
+            font-size: 19px;
+            color: #b44c7b;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 55px 10px 20px;
+            color: #c76b91;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        footer h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 22px;
+            color: #e34f8b;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 950px) {
+            .schedule-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .schedule-container {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .day-card {
+                padding: 18px;
+            }
+
+            .day-title {
+                font-size: 22px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="decoration">♡ ୨୧ ♡</div>
+
+        <h1>My Bebi's Schedule</h1>
+
+        <p class="subtitle">
+            A little reminder of your beautiful week ♡
+        </p>
+
+        <div class="decoration">♡ ୨୧ ♡</div>
+    </header>
+
+    <main class="schedule-container">
+
+        <!-- MONDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Monday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>11:00 AM – 12:00 PM</td>
+                    <td>TH</td>
+                </tr>
+                <tr>
+                    <td>1:00 PM – 2:00 PM</td>
+                    <td>MT</td>
+                </tr>
+            </table>
+
+            <div class="room">C113</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+        <!-- TUESDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Tuesday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>11:00 AM – 12:00 PM</td>
+                    <td>T</td>
+                </tr>
+                <tr>
+                    <td>8:00 AM – 10:00 AM</td>
+                    <td>W</td>
+                </tr>
+            </table>
+
+            <div class="room">C113</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+        <!-- WEDNESDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Wednesday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>2:00 PM – 5:00 PM</td>
+                    <td>M</td>
+                </tr>
+                <tr>
+                    <td>2:00 PM – 5:00 PM</td>
+                    <td>T</td>
+                </tr>
+            </table>
+
+            <div class="room">E301 (Lab)</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+        <!-- THURSDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Thursday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>2:00 PM – 5:00 PM</td>
+                    <td>TH</td>
+                </tr>
+                <tr>
+                    <td>8:00 AM – 11:00 AM</td>
+                    <td>MT</td>
+                </tr>
+            </table>
+
+            <div class="room">Temp1 (Lab)</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+        <!-- FRIDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Friday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>1:00 PM – 5:00 PM</td>
+                    <td>W</td>
+                </tr>
+            </table>
+
+            <div class="room">Temp1</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+        <!-- SATURDAY -->
+        <section class="day-card">
+            <div class="day-title">♡ Saturday ♡</div>
+            <div class="course-label">BSN 1B</div>
+
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Course / Room</th>
+                </tr>
+                <tr>
+                    <td>8:00 AM – 11:00 AM</td>
+                    <td>SA</td>
+                </tr>
+            </table>
+
+            <div class="room">C114</div>
+            <p class="love-note">♡ ♡ ♡</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Remember to eat, drink water, and take care of yourself! ♡</p>
+
+        <h2>Made with love for my princess ♡</h2>
+
+        <p>Have a wonderful week, bebi! ♡</p>
+    </footer>
+
+</body>
+</html>
