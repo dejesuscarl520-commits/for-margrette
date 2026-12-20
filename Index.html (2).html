@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Margrette ♡</title>
+<style>
+  :root { --rose:#d85f86; --deep:#9d3d62; --cream:#fff8fa; --ink:#704457; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      linear-gradient(135deg, rgba(255,244,248,.78), rgba(255,224,235,.68)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Crect width='360' height='360' fill='%23f9dce7'/%3E%3Cg opacity='.92'%3E%3Cg transform='translate(78 82)'%3E%3Ccircle r='13' fill='%23c85c80'/%3E%3Cpath d='M0-49C25-45 27-20 0-8C-27-20-25-45 0-49ZM49 0C45 25 20 27 8 0C20-27 45-25 49 0ZM0 49C-25 45-27 20 0 8C27 20 25 45 0 49ZM-49 0C-45-25-20-27-8 0C-20 27-45 25-49 0Z' fill='%23e78eaa'/%3E%3Cpath d='M0-35C18-30 18-12 0-5C-18-12-18-30 0-35ZM35 0C30 18 12 18 5 0C12-18 30-18 35 0ZM0 35C-18 30-18 12 0 5C18 12 18 30 0 35ZM-35 0C-30-18-12-18-5 0C-12 18-30 18-35 0Z' fill='%23f4b4c7'/%3E%3Ccircle r='8' fill='%23f8d7a5'/%3E%3C/g%3E%3Cg transform='translate(270 255) scale(.85)'%3E%3Ccircle r='13' fill='%23c85c80'/%3E%3Cpath d='M0-49C25-45 27-20 0-8C-27-20-25-45 0-49ZM49 0C45 25 20 27 8 0C20-27 45-25 49 0ZM0 49C-25 45-27 20 0 8C27 20 25 45 0 49ZM-49 0C-45-25-20-27-8 0C-20 27-45 25-49 0Z' fill='%23e78eaa'/%3E%3Cpath d='M0-35C18-30 18-12 0-5C-18-12-18-30 0-35ZM35 0C30 18 12 18 5 0C12-18 30-18 35 0ZM0 35C-18 30-18 12 0 5C18 12 18 30 0 35ZM-35 0C-30-18-12-18-5 0C-12 18-30 18-35 0Z' fill='%23f4b4c7'/%3E%3Ccircle r='8' fill='%23f8d7a5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover, 360px 360px;
+    background-attachment: fixed;
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+  .card {
+    width:min(680px,100%); padding:clamp(26px,6vw,54px);
+    border:1px solid rgba(255,255,255,.9); border-radius:28px;
+    background:rgba(255,250,252,.91); box-shadow:0 18px 60px rgba(143,62,91,.18);
+    text-align:center; backdrop-filter:blur(7px); position:relative; overflow:hidden;
+  }
+  .card:before,.card:after { content:"✿"; position:absolute; color:#e9a0b8; opacity:.45; font-size:42px; }
+  .card:before { top:12px; left:18px; } .card:after { bottom:10px; right:18px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:3px; font:11px Arial,sans-serif; color:#b96a86; }
+  h1 { color:var(--deep); font-size:clamp(30px,6vw,43px); margin:14px 0; font-weight:normal; }
+  p { font-size:17px; line-height:1.8; white-space:pre-line; }
+  .small { font-size:14px; color:#a16c80; }
+  input {
+    position:relative; z-index:2; pointer-events:auto; touch-action:manipulation;
+    width:min(340px,100%); padding:15px 18px; border-radius:30px;
+    border:1px solid #e8b4c6; background:#fff; color:var(--ink); font-size:16px;
+    text-align:center; outline:none; margin:12px 0;
+  }
+  button {
+    position:relative; z-index:2; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+    border:0; border-radius:30px; padding:13px 25px; margin:8px 5px;
+    background:var(--rose); color:white; font-size:15px; cursor:pointer;
+    box-shadow:0 5px 14px rgba(190,83,120,.18); transition:.2s;
+  }
+  button:hover { transform:translateY(-2px); background:var(--deep); }
+  button.secondary { background:#f3d2de; color:#88465f; }
+  button.secondary:hover { background:#eab6c8; }
+  .hidden { display:none; }
+  .choices { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:22px; }
+  #noBtn { background:#b8aab0; position:relative; }
+  .heart { font-size:28px; color:#d66d91; margin:10px; }
+  @media(max-width:480px) { .card { padding:32px 20px; } p {font-size:16px;} }
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="welcome">
+    <div class="eyebrow">a little something for you</div>
+    <div class="heart">♡</div>
+    <h1>Before you come in...</h1>
+    <p>This little page was made for someone very special.</p>
+    <p class="small">Please enter your name, beautiful.</p>
+    <input id="nameInput" type="text" placeholder="Enter your name" autocomplete="off" autocapitalize="words" enterkeyhint="go">
+    <br><button id="enterButton" type="button" onclick="enterSite()">Open my letter ♡</button>
+    <p id="nameError" class="small"></p>
+  </section>
+
+  <section id="apology" class="hidden">
+    <div class="eyebrow">from my heart to yours</div>
+    <h1>I'm sorry, Margrette</h1>
+    <p>My love, I'm truly sorry for the moments when I made you feel hurt, unheard, or unappreciated. I never wanted to become another reason for you to feel heavy.
+
+I know that saying sorry cannot instantly undo what happened, and I don't expect one letter to fix everything. I just want you to know that I recognize where I fell short, and I'm willing to do better through my actions, not just my words.
+
+You deserve patience, gentleness, honesty, and a love that makes you feel safe. I'm sorry for the times I failed to give you that. I love you so much, and I hope you can feel how sincere this apology is.</p>
+    <button onclick="showPage('reasons')">Next ♡</button>
+  </section>
+
+  <section id="reasons" class="hidden">
+    <div class="eyebrow">and here's what I never want you to forget</div>
+    <h1>Why I love you</h1>
+    <p>I love you for the person you are, for your kind heart, your smile, your little ways, and even the things you don't notice about yourself.
+
+I love how you make ordinary days feel special. I love being someone you can share your stories with, laugh with, and grow with. I love your strength, but I also want you to know that you never have to be strong every second around me.
+
+I don't want to give up on us when things get difficult. I want to listen, understand, learn, and keep choosing to work through things with you. I can't promise that I'll never make mistakes, but I can promise to keep trying to love you better.
+
+You mean so much to me, Margrette. I don't want to leave when things get hard. I want us to keep finding our way, together, with love and understanding.</p>
+    <button onclick="showPage('question')">One last thing... ♡</button>
+  </section>
+
+  <section id="question" class="hidden">
+    <div class="eyebrow">so, my beautiful girl...</div>
+    <h1>Can we make things right?</h1>
+    <p>Choose one, baby. Every answer comes with a big hug from me.</p>
+    <div class="choices">
+      <button onclick="welcomeBack()">Forgive me ♡</button>
+      <button onclick="welcomeBack()">Marry me 💍</button>
+      <button onclick="welcomeBack()">Stay with me</button>
+      <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+    </div>
+    <p class="small" id="noMessage"></p>
+  </section>
+
+  <section id="ending" class="hidden">
+    <div class="heart">♡ ♡ ♡</div>
+    <div class="eyebrow">my favorite answer</div>
+    <h1>Congrats baby, welcome back!</h1>
+    <p>Hehe I love you so much, Margrette.
+
+Thank you for giving us a chance to make more beautiful memories. I'll keep doing my part, listening to you, and showing you how much you mean to me.
+
+Here's to choosing kindness, understanding, and each other — one day at a time.</p>
+    <div class="heart">🌸</div>
+    <p class="small">Always with love, yours ♡</p>
+  </section>
+</main>
+
+<script>
+  function enterSite() {
+    const field = document.getElementById('nameInput');
+    const error = document.getElementById('nameError');
+    const entered = (field.value || '').trim().toLocaleLowerCase();
+    if (entered !== 'margrette') {
+      error.textContent = 'Please enter Margrette to open your letter ♡';
+      field.focus();
+      return;
+    }
+    error.textContent = '';
+    showPage('apology');
+  }
+
+  // Also allow the iPad keyboard's Go/Return key.
+  document.getElementById('nameInput').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      enterSite();
+    }
+  });
+
+  function showPage(id) {
+    document.querySelectorAll('main section').forEach(function(section) {
+      section.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function welcomeBack() { showPage('ending'); }
+
+  function moveNo() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random() * 140 - 70;
+    const y = Math.random() * 70 - 35;
+    btn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    document.getElementById('noMessage').textContent = 'Hehe that option keeps running away 🌸';
+  }
+</script>
+</body>
+</html>
